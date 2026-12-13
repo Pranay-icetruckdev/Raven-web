@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050507;
+  --bg-canvas: #09090c;
+  --bg-card: #111115;
+  --bg-surface: #17171d;
+  --crimson: #b81d2c;
+  --crimson-bright: #e11d38;
+  --crimson-hot: #ff2e47;
+  --crimson-text: #f2848f;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(184, 29, 44, 0.45);
+  color: #ffffff;
+}
+
+/* Subtle obsidian grid + crimson radial atmosphere */
+.raven-grid-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(184, 29, 44, 0.22), transparent 65%),
+    radial-gradient(circle at 82% 28%, rgba(225, 29, 56, 0.12), transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* 3D Perspective floor grid */
+.perspective-floor {
+  perspective: 900px;
+}
+
+.perspective-floor-plane {
+  transform: rotateX(74deg) translateZ(-40px);
+  background-image:
+    linear-gradient(to right, rgba(184, 29, 44, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 29, 44, 0.24) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 10%, transparent 75%);
+  animation: floorDrift 18s linear infinite;
+}
+
+@keyframes floorDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 56px;
+  }
+}
+
+/* Liquid Glass & Lacquer Crimson surfaces */
+.glass-panel {
+  background: linear-gradient(160deg, rgba(24, 24, 30, 0.78) 0%, rgba(12, 12, 16, 0.88) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 50px -16px rgba(0, 0, 0, 0.85);
+}
+
+.crimson-btn {
+  background: linear-gradient(135deg, #d42a3a 0%, #b81d2c 55%, #8f1220 100%);
+  border: 1px solid rgba(255, 190, 198, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 230, 232, 0.35),
+    0 12px 30px -8px rgba(184, 29, 44, 0.65);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
+}
+
+.crimson-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 230, 232, 0.45),
+    0 18px 38px -6px rgba(225, 29, 56, 0.8);
+}
+
+.crimson-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* 3D floating keyframes */
+@keyframes float3D {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 12px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3D 7s ease-in-out infinite;
+}
+
+@keyframes pulseCrimson {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-pulse-crimson {
+  animation: pulseCrimson 2.4s ease-in-out infinite;
+}
+
+/* Preserve 3D space for child elements */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspective-floor-plane,
+  .animate-float-3d,
+  .animate-pulse-crimson {
+    animation: none !important;
+  }
+}
