@@ -1,106 +1,141 @@
-export interface ApkMetadata {
-  filename: string;
+export interface ApkRelease {
   version: string;
+  filename: string;
   packageId: string;
-  milestoneTag: string;
   sizeBytes: number;
   sizeLabel: string;
-  downloadPath: string;
+  sha256: string;
+  downloadUrl: string;
+  releaseNotesUrl: string;
   minAndroid: string;
   abi: string;
   license: string;
   author: string;
 }
 
-export const APK_METADATA: ApkMetadata = {
-  filename: 'raven_v1.apk',
-  version: '0.1.0 (M3 MVP)',
+export const GITHUB_REPO_URL = 'https://github.com/Pranay-icetruckdev/Raven';
+export const GITHUB_RELEASES_URL = 'https://github.com/Pranay-icetruckdev/Raven/releases';
+
+export const LATEST_RELEASE: ApkRelease = {
+  version: 'v3.0.0',
+  filename: 'raven_v3.apk',
   packageId: 'com.pranay.raven',
-  milestoneTag: 'M0–M3 Shippable MVP',
-  sizeBytes: 153975276,
-  sizeLabel: '146.8 MB',
-  downloadPath: 'https://github.com/Pranay-icetruckdev/Raven-web/releases/download/v1.0.0/raven_v1.apk',
-  minAndroid: 'Android 10+ (API 29+)',
-  abi: 'arm64-v8a',
+  sizeBytes: 193655969,
+  sizeLabel: '184.7 MB',
+  sha256: '0F59337C92580B32D50550EA41999445DE8B172D6A46D237305DCA017291FA2B',
+  downloadUrl: `${GITHUB_RELEASES_URL}/download/v3.0.0/raven_v3.apk`,
+  releaseNotesUrl: `${GITHUB_RELEASES_URL}/tag/v3.0.0`,
+  minAndroid: 'Android 7.0+ (API 24+)',
+  abi: 'arm64-v8a (universal APK)',
   license: 'MIT',
   author: 'Pranay',
 };
 
-export interface MilestoneFeature {
-  id: 'M0' | 'M1' | 'M2' | 'M3';
-  code: string;
+export const PREVIOUS_RELEASES: ApkRelease[] = [
+  {
+    version: 'v2.0.0',
+    filename: 'raven_v2.apk',
+    packageId: 'com.pranay.raven',
+    sizeBytes: 193524361,
+    sizeLabel: '184.6 MB',
+    sha256: 'B53A382B2B40AE6709E7C24A36F1D2AF457217B67B12C7BBA7668DEB28DD302',
+    downloadUrl: `${GITHUB_RELEASES_URL}/download/v2.0.0/raven_v2.apk`,
+    releaseNotesUrl: `${GITHUB_RELEASES_URL}/tag/v2.0.0`,
+    minAndroid: 'Android 7.0+ (API 24+)',
+    abi: 'arm64-v8a (universal APK)',
+    license: 'MIT',
+    author: 'Pranay',
+  },
+  {
+    version: 'v1.0.0',
+    filename: 'raven_v1.apk',
+    packageId: 'com.pranay.raven',
+    sizeBytes: 153975276,
+    sizeLabel: '146.8 MB',
+    sha256: '1DBC918B55793061473C3A3A87F45E2300DE3CD19ADB34ED36DD753B31442DDA',
+    downloadUrl: `${GITHUB_RELEASES_URL}/download/v1.0.0/raven_v1.apk`,
+    releaseNotesUrl: `${GITHUB_RELEASES_URL}/tag/v1.0.0`,
+    minAndroid: 'Android 7.0+ (API 24+)',
+    abi: 'arm64-v8a (universal APK)',
+    license: 'MIT',
+    author: 'Pranay',
+  },
+];
+
+export const CHANGELOG_V1_TO_V3: string[] = [
+  'Added persistent SQLite chat history, editable pinned memory, rolling conversation summaries, and a live context budget meter.',
+  'Added KV-prefix session caching so reopening long local chats resumes faster without reprocessing the prompt prefix.',
+  'Added document chat for PDF (up to 80 pages), DOCX, Markdown, TXT, and CSV files up to 10 MB.',
+  'Added image attachments with multimodal vision models (including Qwen3.5 0.8B Vision) and automatic on-device OCR fallback for text-only models.',
+  'Added optional hybrid cloud mode using your own Gemini or Groq API keys stored in Android Keystore, with clear On device / Cloud labels.',
+  'Added Think mode toggle for step-by-step reasoning streams and expanded the curated catalog to 14 verified models.',
+];
+
+export interface ShippedFeatureCard {
+  id: string;
+  eyebrow: string;
   title: string;
-  agents: string;
-  tagline: string;
-  status: 'shipped';
-  highlights: string[];
-  techSpecs: string[];
+  summary: string;
+  bullets: string[];
+  tags: string[];
 }
 
-export const SHIPPED_MILESTONES: MilestoneFeature[] = [
+export const SHIPPED_FEATURES: ShippedFeatureCard[] = [
   {
-    id: 'M0',
-    code: 'M0 // FOUNDATIONS',
-    title: 'Frozen Contracts & Native Architecture',
-    agents: 'A0 + A1 + A4',
-    tagline:
-      'Strict TypeScript monorepo with frozen cross-package interfaces, deterministic mocks, Expo prebuild Android project, and automated CI.',
-    status: 'shipped',
-    highlights: [
-      'Frozen @raven/contracts interfaces: ChatEngine, DeviceProfile, CatalogEntry, DownloadManager, Recommender',
-      'React Native + Expo development build (com.pranay.raven) preserving full native Android/Gradle control',
-      'Short C++ path plugin & hoisted pnpm workspace for zero-friction native llama.cpp compilation',
-      'GitHub Actions CI running lint, strict TypeScript typecheck, and Jest unit suites on every merge',
+    id: 'foundations',
+    eyebrow: 'FOUNDATIONS',
+    title: 'Device-Aware Local Core',
+    summary:
+      'Built to run open-source GGUF weights reliably on everyday Android phones without guessing specs.',
+    bullets: [
+      'Silent hardware scan reads RAM, free storage, ABI, Android API, Vulkan support, and SoC model before suggesting models.',
+      'One-tap curated downloads from pinned Hugging Face commits with pause/resume (.gguf.part) and SHA-256 verification.',
+      '20-second on-device benchmark measures prompt speed, decode tokens/sec, peak RAM, and thermal state after install.',
+      'Real-time token streaming via llama.rn (llama.cpp) with stop generation, q8 KV-cache support, and custom .gguf import.',
     ],
-    techSpecs: ['TypeScript Strict', 'Expo Prebuild', 'Zustand + Query', 'CI/CD Ready'],
+    tags: ['llama.rn', 'SHA-256 Verified', '20s Benchmark', 'RAM Guard'],
   },
   {
-    id: 'M1',
-    code: 'M1 // LOCAL CHAT MVP',
-    title: 'On-Device GGUF Streaming Engine',
-    agents: 'A1 + A4',
-    tagline:
-      'True offline LLM inference powered by llama.rn (llama.cpp bindings), streaming tokens in real time with live speed telemetry.',
-    status: 'shipped',
-    highlights: [
-      'LocalEngine wrapping llama.rn@0.13.0 with token-by-token streaming and instant Stop Generation',
-      'Live performance HUD reporting decode tokens/sec, prompt processing speed, and KV-cache state',
-      'Pre-load available RAM guard re-checking ActivityManager.MemoryInfo before allocating weights',
-      'q8_0 quantized KV-cache option, chat session save/load, and custom local .gguf file picker',
+    id: 'context-memory',
+    eyebrow: 'CONTEXT & MEMORY',
+    title: 'Memory That Lasts',
+    summary:
+      'Keeps small local context windows useful over long conversations without overflowing phone memory.',
+    bullets: [
+      'Chats, messages, summaries, and pinned facts persist locally in SQLite (WAL mode) across restarts.',
+      'Editable pinned memory stays at the start of the prompt with a byte-identical prefix for KV-cache reuse.',
+      'Rolling summaries compress older turns when the budget fills up, while keeping original turns viewable.',
+      'KV-prefix session snapshots speed up reopening long local chats alongside a live token breakdown meter.',
     ],
-    techSpecs: ['llama.rn 0.13.0', 'Streaming Tokens', 'q8_0 KV Cache', '100% Offline'],
+    tags: ['SQLite Storage', 'Pinned Memory', 'Rolling Summaries', 'Context Meter'],
   },
   {
-    id: 'M2',
-    code: 'M2 // MODELS & DOWNLOADS',
-    title: 'Curated Catalog & Resumable Manager',
-    agents: 'A2 + A4',
-    tagline:
-      'Zero-token one-tap downloads from pinned Hugging Face revisions with atomic installs, background resume, and cryptographic verification.',
-    status: 'shipped',
-    highlights: [
-      'Curated JSON model manifest with pinned commit hashes (no fragile runtime Hugging Face crawling)',
-      'Pre-flight checks: 1.2× free storage headroom, >200 MB mobile-data warning, battery saver notice, and license gate',
-      'Range-based resume into .gguf.part across app kills, network switches, or device reboots',
-      'Streamed SHA-256 checksum verification + atomic .part → .gguf promotion + one-tap Storage Manager',
+    id: 'files-images',
+    eyebrow: 'FILES & IMAGES',
+    title: 'Chat With Your Files & Photos',
+    summary:
+      'Bring documents and screenshots straight into local or cloud chats with automatic hardware-aware handling.',
+    bullets: [
+      'Supports PDF (text-layer, up to 80 pages), DOCX, Markdown, TXT, LOG, JSON, and CSV files up to 10 MB.',
+      'Chunks and indexes attached documents locally so relevant sections are retrieved into the prompt.',
+      'Attach or capture photos (auto-resized to max 1024px JPEG, <= 512 KB) for multimodal vision models.',
+      'Automatic on-device ML Kit OCR fallback extracts text from screenshots and notes when using text-only models.',
     ],
-    techSpecs: ['Streamed SHA-256', 'Range Resume', 'Atomic Install', 'Storage Manager'],
+    tags: ['PDF <= 80 Pages', 'DOCX / MD / CSV', '10 MB Limit', 'On-Device OCR'],
   },
   {
-    id: 'M3',
-    code: 'M3 // SMART ONBOARDING',
-    title: 'Silent Device Scan & 20s Benchmark',
-    agents: 'A3 + A4',
-    tagline:
-      'No hardware forms to fill out. Raven silently reads your SoC, RAM, and thermals, recommends exact fits, and calibrates via a 20-second real test.',
-    status: 'shipped',
-    highlights: [
-      'Guest-first welcome with zero login walls for the offline core—start chatting immediately',
-      '6-intent checklist (Chatting, Study, Coding, Writing & scripts, Summarise documents, Understand images) + Speed vs. Smart toggle',
-      'Native Android profiler reading Build.SOC_MODEL, ActivityManager.MemoryInfo, PowerManager thermal state, Vulkan, and ABI',
-      'Ranks models into Best Fit, Faster, and Smarter slots, followed by a 20s load test & benchmark calibration loop',
+    id: 'hybrid-cloud',
+    eyebrow: 'HYBRID CLOUD',
+    title: 'Optional Cloud When You Want It',
+    summary:
+      'Stay offline by default, or switch any thread to your own cloud API keys for larger context and heavy tasks.',
+    bullets: [
+      'Supports Bring Your Own Key (BYOK) for Google Gemini (Free Tier models) and Groq (Llama, GPT-OSS, Qwen).',
+      'Every message carries a visible On device or Cloud (provider) badge so data boundaries stay clear.',
+      'API keys are stored locally in Android Keystore via expo-secure-store and never leave the phone except to the provider.',
+      'Shows clear notices when offline or missing an API key instead of silently sending local prompts to the cloud.',
     ],
-    techSpecs: ['Build.SOC_MODEL', 'Best Fit / Faster / Smarter', '20s Auto-Bench', 'Guest-First'],
+    tags: ['Gemini BYOK', 'Groq BYOK', 'Android Keystore', 'Reply Badges'],
   },
 ];
 
@@ -110,220 +145,384 @@ export interface CuratedModel {
   family: string;
   params: string;
   size: string;
+  sizeBytes: number;
+  mmprojSize?: string;
+  mmprojBytes?: number;
   quant: string;
+  kvBytesPerToken: number;
+  trainedCtx: number;
   tags: string[];
-  tier: string;
+  minRamTier: '4gb' | '6gb' | '8gb' | '12gb';
   license: string;
+  requiresAcceptance: boolean;
+  isNonCommercial: boolean;
 }
 
 export const CURATED_MODELS: CuratedModel[] = [
   {
-    id: 'qwen2.5-0.5b',
+    id: 'qwen2.5-0.5b-instruct-q4km',
     name: 'Qwen 2.5 0.5B Instruct',
     family: 'Qwen',
     params: '0.5B',
-    size: '398 MB',
+    size: '379 MB',
+    sizeBytes: 397808192,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 12288,
+    trainedCtx: 32768,
     tags: ['chat', 'study', 'summarise'],
-    tier: '4 GB RAM+',
+    minRamTier: '4gb',
     license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
   },
   {
-    id: 'llama-3.2-1b',
+    id: 'smolvlm-500m-instruct-q8_0',
+    name: 'SmolVLM 500M Instruct',
+    family: 'SmolVLM',
+    params: '0.5B',
+    size: '417 MB',
+    sizeBytes: 436806912,
+    mmprojSize: '+104 MB mmproj',
+    mmprojBytes: 108783360,
+    quant: 'Q8_0',
+    kvBytesPerToken: 24576,
+    trainedCtx: 8192,
+    tags: ['vision', 'chat', 'study'],
+    minRamTier: '4gb',
+    license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
+  },
+  {
+    id: 'qwen3.5-0.8b-q4km',
+    name: 'Qwen3.5 0.8B Vision',
+    family: 'Qwen3.5',
+    params: '0.8B',
+    size: '508 MB',
+    sizeBytes: 532517120,
+    mmprojSize: '+196 MB mmproj',
+    mmprojBytes: 204987232,
+    quant: 'Q4_K_M',
+    kvBytesPerToken: 16384,
+    trainedCtx: 32768,
+    tags: ['vision', 'chat', 'study', 'summarise'],
+    minRamTier: '4gb',
+    license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
+  },
+  {
+    id: 'llama-3.2-1b-instruct-q4km',
     name: 'Llama 3.2 1B Instruct',
     family: 'Llama',
     params: '1.0B',
-    size: '808 MB',
+    size: '770 MB',
+    sizeBytes: 807694464,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 32768,
+    trainedCtx: 131072,
     tags: ['chat', 'study', 'writing', 'summarise'],
-    tier: '4 GB RAM+',
-    license: 'Llama 3.2',
+    minRamTier: '4gb',
+    license: 'Llama 3.2 Community',
+    requiresAcceptance: true,
+    isNonCommercial: false,
   },
   {
-    id: 'qwen2.5-1.5b',
+    id: 'qwen2.5-1.5b-instruct-q4km',
     name: 'Qwen 2.5 1.5B Instruct',
     family: 'Qwen',
     params: '1.5B',
-    size: '986 MB',
+    size: '940 MB',
+    sizeBytes: 986048768,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 28672,
+    trainedCtx: 32768,
     tags: ['chat', 'study', 'writing', 'summarise'],
-    tier: '6 GB RAM+',
+    minRamTier: '4gb',
     license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
   },
   {
-    id: 'smollm2-1.7b',
+    id: 'smollm2-1.7b-instruct-q4km',
     name: 'SmolLM2 1.7B Instruct',
     family: 'SmolLM2',
     params: '1.7B',
-    size: '1.06 GB',
+    size: '1,007 MB',
+    sizeBytes: 1055609824,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 49152,
+    trainedCtx: 8192,
     tags: ['chat', 'study', 'writing'],
-    tier: '6 GB RAM+',
+    minRamTier: '6gb',
     license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
   },
   {
-    id: 'qwen2.5-coder-1.5b',
+    id: 'qwen2.5-coder-1.5b-instruct-q4km',
     name: 'Qwen 2.5 Coder 1.5B',
     family: 'Qwen Coder',
     params: '1.5B',
-    size: '1.12 GB',
+    size: '1.04 GB',
+    sizeBytes: 1117320768,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 28672,
+    trainedCtx: 32768,
     tags: ['coding', 'chat', 'study'],
-    tier: '6 GB RAM+',
+    minRamTier: '6gb',
     license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
   },
   {
-    id: 'llama-3.2-3b',
+    id: 'qwen2-vl-2b-instruct-q4km',
+    name: 'Qwen2-VL 2B Instruct',
+    family: 'Qwen2-VL',
+    params: '2.0B',
+    size: '940 MB',
+    sizeBytes: 986046944,
+    mmprojSize: '+677 MB mmproj',
+    mmprojBytes: 709883360,
+    quant: 'Q4_K_M',
+    kvBytesPerToken: 28672,
+    trainedCtx: 32768,
+    tags: ['vision', 'chat', 'study', 'summarise'],
+    minRamTier: '6gb',
+    license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
+  },
+  {
+    id: 'smolvlm-2.2b-instruct-q4km',
+    name: 'SmolVLM 2.2B Instruct',
+    family: 'SmolVLM',
+    params: '2.2B',
+    size: '1.04 GB',
+    sizeBytes: 1112242368,
+    mmprojSize: '+565 MB mmproj',
+    mmprojBytes: 592521344,
+    quant: 'Q4_K_M',
+    kvBytesPerToken: 49152,
+    trainedCtx: 8192,
+    tags: ['vision', 'chat', 'study'],
+    minRamTier: '6gb',
+    license: 'Apache-2.0',
+    requiresAcceptance: false,
+    isNonCommercial: false,
+  },
+  {
+    id: 'llama-3.2-3b-instruct-q4km',
     name: 'Llama 3.2 3B Instruct',
     family: 'Llama',
     params: '3.0B',
-    size: '2.02 GB',
+    size: '1.88 GB',
+    sizeBytes: 2019377696,
     quant: 'Q4_K_M',
-    tags: ['chat', 'study', 'writing', 'tools'],
-    tier: '8 GB RAM+',
-    license: 'Llama 3.2',
+    kvBytesPerToken: 114688,
+    trainedCtx: 131072,
+    tags: ['chat', 'study', 'writing', 'summarise', 'tools'],
+    minRamTier: '8gb',
+    license: 'Llama 3.2 Community',
+    requiresAcceptance: true,
+    isNonCommercial: false,
   },
   {
-    id: 'qwen2.5-coder-3b',
+    id: 'qwen2.5-coder-3b-instruct-q4km',
     name: 'Qwen 2.5 Coder 3B',
     family: 'Qwen Coder',
     params: '3.0B',
-    size: '2.10 GB',
+    size: '1.96 GB',
+    sizeBytes: 2104932800,
     quant: 'Q4_K_M',
+    kvBytesPerToken: 73728,
+    trainedCtx: 32768,
     tags: ['coding', 'chat', 'tools'],
-    tier: '8 GB RAM+',
+    minRamTier: '8gb',
     license: 'Qwen Research',
+    requiresAcceptance: true,
+    isNonCommercial: true,
   },
   {
-    id: 'phi-4-mini',
+    id: 'phi-4-mini-instruct-q4km',
     name: 'Phi-4 Mini 3.8B Instruct',
     family: 'Phi',
     params: '3.8B',
-    size: '2.49 GB',
+    size: '2.32 GB',
+    sizeBytes: 2491874688,
     quant: 'Q4_K_M',
-    tags: ['chat', 'study', 'coding', 'writing', 'tools'],
-    tier: '8–12 GB RAM',
+    kvBytesPerToken: 131072,
+    trainedCtx: 131072,
+    tags: ['chat', 'study', 'coding', 'writing', 'summarise', 'tools'],
+    minRamTier: '8gb',
     license: 'MIT',
+    requiresAcceptance: false,
+    isNonCommercial: false,
+  },
+  {
+    id: 'qwen2.5-vl-3b-instruct-q4km',
+    name: 'Qwen2.5-VL 3B Instruct',
+    family: 'Qwen2.5-VL',
+    params: '3.0B',
+    size: '1.80 GB',
+    sizeBytes: 1929901056,
+    mmprojSize: '+806 MB mmproj',
+    mmprojBytes: 844757728,
+    quant: 'Q4_K_M',
+    kvBytesPerToken: 36864,
+    trainedCtx: 32768,
+    tags: ['vision', 'chat', 'study', 'summarise'],
+    minRamTier: '12gb',
+    license: 'Qwen Research',
+    requiresAcceptance: true,
+    isNonCommercial: true,
+  },
+  {
+    id: 'gemma-3-4b-it-q4km',
+    name: 'Gemma 3 4B IT',
+    family: 'Gemma',
+    params: '4.0B',
+    size: '2.32 GB',
+    sizeBytes: 2489758112,
+    mmprojSize: '+812 MB mmproj',
+    mmprojBytes: 851251104,
+    quant: 'Q4_K_M',
+    kvBytesPerToken: 98304,
+    trainedCtx: 131072,
+    tags: ['vision', 'chat', 'study', 'writing', 'summarise'],
+    minRamTier: '12gb',
+    license: 'Gemma Terms of Use',
+    requiresAcceptance: true,
+    isNonCommercial: false,
   },
 ];
 
 export interface RamTier {
+  id: '4gb' | '6gb' | '8gb' | '12gb';
   totalRam: string;
+  totalRamBytes: number;
   safeBudget: string;
-  modelFit: string;
+  defaultCtxNum: number;
   defaultCtx: string;
   formulaNote: string;
 }
 
+const GB = 1024 * 1024 * 1024;
+
 export const RAM_TIERS: RamTier[] = [
   {
+    id: '4gb',
     totalRam: '4 GB RAM',
+    totalRamBytes: 4 * GB,
     safeBudget: '~1.8 GB budget',
-    modelFit: 'Up to ~1.0 GB (0.5B–1B Q4)',
+    defaultCtxNum: 2048,
     defaultCtx: '2,048 ctx',
-    formulaNote: 'Ultra-lean baseline with instant startup',
+    formulaNote: 'Baseline tier (multiplied by 0.88 if Android flags low-RAM device).',
   },
   {
+    id: '6gb',
     totalRam: '6 GB RAM',
+    totalRamBytes: 6 * GB,
     safeBudget: '~2.7 GB budget',
-    modelFit: 'Up to ~1.8 GB (1B–3B Q4)',
+    defaultCtxNum: 4096,
     defaultCtx: '4,096 ctx',
-    formulaNote: 'Balanced daily driver for study & coding',
+    formulaNote: 'Fits 1.5B–2B models plus lightweight multimodal vision packs.',
   },
   {
+    id: '8gb',
     totalRam: '8 GB RAM',
+    totalRamBytes: 8 * GB,
     safeBudget: '~3.6 GB budget',
-    modelFit: 'Up to ~2.6 GB (3B–4B Q4)',
-    defaultCtx: '4,096–8,192 ctx',
-    formulaNote: 'High-capability Phi-4 Mini & Llama 3.2 3B',
+    defaultCtxNum: 4096,
+    defaultCtx: '4,096 ctx',
+    formulaNote: 'Comfortable headroom for 3B–3.8B models like Phi-4 Mini.',
   },
   {
+    id: '12gb',
     totalRam: '12 GB+ RAM',
+    totalRamBytes: 12 * GB,
     safeBudget: '~5.4 GB budget',
-    modelFit: 'Up to ~4.5 GB (7B borderline)',
+    defaultCtxNum: 8192,
     defaultCtx: '8,192 ctx',
-    formulaNote: 'Flagship silicon with generous KV headroom',
+    formulaNote: 'Supports full 8K context and heavier vision-language models.',
   },
 ];
 
-export interface UpcomingMilestone {
-  id: 'M4' | 'M5' | 'M6' | 'M7' | 'M8';
-  code: string;
-  title: string;
-  eta: string;
-  summary: string;
-  capabilities: string[];
+export interface RealDeviceBenchmarkRow {
+  phoneClass: string;
+  ram: string;
+  model: string;
+  tokensPerSec: string;
+  notes: string;
+  measured: boolean;
 }
 
-export const COMING_SOON_MILESTONES: UpcomingMilestone[] = [
+export const REAL_DEVICE_BENCHMARKS: RealDeviceBenchmarkRow[] = [
   {
-    id: 'M4',
-    code: 'M4 // COMING SOON',
-    title: 'Context Engine & Pinned Memory',
-    eta: 'Next Release',
-    summary:
-      'Makes compact 2K–4K local context windows feel massive without blowing RAM budgets.',
-    capabilities: [
-      '6-layer KV-cache-friendly prompt assembler (byte-identical system + pinned prefix)',
-      'Background rolling summarisation when prompt crosses 70% token budget',
-      'SQLite vector retrieval with cosine similarity, recency boost & MMR deduplication',
-      'User-editable Pinned Memory facts + live context meter UI',
-    ],
+    phoneClass: 'Entry-level Android phone',
+    ram: '4 GB',
+    model: 'Qwen 2.5 1.5B (Q4_K_M)',
+    tokensPerSec: '6–7 tok/s',
+    notes: 'Measured on CPU during real device run',
+    measured: true,
   },
   {
-    id: 'M5',
-    code: 'M5 // COMING SOON',
-    title: 'Files RAG & Multimodal Vision',
-    eta: 'In Development',
-    summary:
-      'Chat with PDFs, DOCX, Markdown, and images on-device—with automatic hardware-aware fallbacks.',
-    capabilities: [
-      'Local file pipeline: extract, clean, 300–500 token chunking, background GGUF embeddings',
-      'Map-reduce whole-document summarisation for multi-page PDFs',
-      'Path A: Native multimodal GGUF + mmproj vision models for capable phones',
-      'Path B: Google ML Kit OCR fallback so text-only models can still read screenshots & notes',
-    ],
+    phoneClass: 'Mid-range Android phone',
+    ram: '8 GB',
+    model: 'Qwen 2.5 Coder 1.5B (Q4_K_M)',
+    tokensPerSec: '8–9 tok/s',
+    notes: 'Measured on CPU during real device run',
+    measured: true,
   },
   {
-    id: 'M6',
-    code: 'M6 // COMING SOON',
-    title: 'Hybrid Cloud Mode & Optional Sync',
-    eta: 'Planned',
-    summary:
-      'Local by default, cloud only when you tap to escalate—with crystal-clear privacy labelling.',
-    capabilities: [
-      'Unified ChatEngine interface switching seamlessly between LocalEngine and RemoteEngine',
-      'Phase 1 BYOK in hardware-backed SecureStore (Gemini Free Tier, Groq, OpenRouter)',
-      'Phase 2 Supabase Edge Function managed proxy with metered caps & encrypted chat sync',
-      'Explicit per-message badges: On Device vs. Cloud (provider) + automatic offline fallback',
-    ],
+    phoneClass: 'Entry-level Android phone',
+    ram: '4 GB',
+    model: 'Qwen3.5 0.8B Vision (Q4_K_M)',
+    tokensPerSec: 'Not yet measured',
+    notes: 'Pending physical device benchmark',
+    measured: false,
   },
   {
-    id: 'M7',
-    code: 'M7 // COMING SOON',
+    phoneClass: 'Flagship Android phone',
+    ram: '12 GB+',
+    model: 'Phi-4 Mini 3.8B / Gemma 3 4B',
+    tokensPerSec: 'Not yet measured',
+    notes: 'Pending physical device benchmark',
+    measured: false,
+  },
+];
+
+export interface NextRoadmapItem {
+  id: string;
+  title: string;
+  statusLabel: string;
+  summary: string;
+  bullets: string[];
+}
+
+export const NEXT_ROADMAP: NextRoadmapItem[] = [
+  {
+    id: 'mcp-tools',
     title: 'MCP Connectors & On-Device Tools',
-    eta: 'Planned',
+    statusLabel: 'Next',
     summary:
-      'Connect remote Streamable HTTP MCP servers and offline Android tools behind strict confirmation gates.',
-    capabilities: [
-      'Remote Streamable HTTP MCP client with in-app OAuth & semantic Top-K tool routing',
-      'Grammar/JSON-schema constrained tool calls for local models + untrusted-data injection guard',
-      'Side-effect confirmation sheet, per-server allowlist, kill switch & max-5 loop cap',
-      'Native offline tools: notes, imported file search, calculator, clipboard, date/time & calendar',
+      'Connect remote tools and safe offline utilities behind explicit user confirmation.',
+    bullets: [
+      'Remote Streamable HTTP MCP servers with OAuth sign-in and semantic tool filtering.',
+      'Confirmation sheet before any write or side-effect tool action runs.',
+      'Offline on-device utilities for notes, imported file search, calculator, clipboard, and calendar read.',
     ],
   },
   {
-    id: 'M8',
-    code: 'M8 // COMING SOON',
-    title: 'Hardware Hardening & Play Store',
-    eta: 'Planned',
+    id: 'hardening-store',
+    title: 'Hardening & Google Play Release',
+    statusLabel: 'Next',
     summary:
-      'Full multi-tier physical device matrix verification for battery, thermals, and rock-solid stability.',
-    capabilities: [
-      'Cross-chipset regression matrix across 4 GB, 6–8 GB, and 12 GB+ Android devices',
-      'Sustained 10-minute thermal throttling & battery drain optimization',
-      'Crash-free session hardening for airplane-mode transitions and low-memory OS kills',
-      'Google Play Store production release pipeline',
+      'Broad physical device testing and polish ahead of public store distribution.',
+    bullets: [
+      'Multi-device thermal, battery drain, and low-memory recovery testing across 4 GB to 12 GB+ phones.',
+      'Crash-free session hardening across airplane-mode switches and interrupted downloads.',
+      'Play Store listing assets, signed release bundles, and rollout checks.',
     ],
   },
 ];
