@@ -13,7 +13,7 @@ export interface ApkRelease {
   author: string;
 }
 
-export const GITHUB_REPO_URL = 'https://github.com/Pranay-icetruckdev/Raven';
+export const GITHUB_REPO_URL = 'https://github.com/Pranay-icetruckdev/Raven-web';
 export const GITHUB_RELEASES_URL = 'https://github.com/Pranay-icetruckdev/Raven/releases';
 
 export const LATEST_RELEASE: ApkRelease = {
